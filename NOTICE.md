@@ -10,8 +10,7 @@ permission:
 
 - The name **Sudd Library**
 - The Sudd Library logo (gold star and open book mark)
-- The name **ANZ NEXUS**
-- The ANZ NEXUS logo (the Y-shaped mark)
+- The name **Veridan Digital** and its logo
 
 Forking, modifying, and self-hosting this code is welcome and
 encouraged under the terms of the AGPLv3 — that's the point of open

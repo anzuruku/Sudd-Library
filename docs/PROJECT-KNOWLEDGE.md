@@ -1,7 +1,7 @@
 # Project Knowledge
 
 Name: **Sudd Library**
-Built by: **ANZ NEXUS**
+Built by: **Veridan Digital**
 Live at: https://sudd-library.anznexus.workers.dev/
 Status: live, populated with real content, actively being extended
 
@@ -86,7 +86,7 @@ not yet purchased) would add cost.
 - **Type:** Sora (headings), Work Sans (body), IBM Plex Mono (metadata)
 - **Logo:** gold star above an open book — hand-drawn SVG, verified by
   rendering before shipping. Sudd Library's own mark, separate from the
-  ANZ NEXUS Y-shaped mark, which appears only in the footer.
+  Veridan Digital logo.
 - **Signature element:** past-paper downloads styled as a stamped
   ticket — perforated stub, gold seal.
 - **Accessibility:** contrast ratios actually measured, not assumed.

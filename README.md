@@ -57,7 +57,7 @@ Issues and pull requests are welcome — whether that's fixing a broken link, ad
 
 AGPLv3. See [LICENSE](LICENSE) for the full text.
 
-"Sudd Library" and the ANZ NEXUS name/logos are reserved separately — see [NOTICE.md](NOTICE.md). Non-affiliation and no-warranty terms are in [DISCLAIMER.md](DISCLAIMER.md).
+"Sudd Library" and the Veridan Digital name/logos are reserved separately — see [NOTICE.md](NOTICE.md). Non-affiliation and no-warranty terms are in [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Contact
 
