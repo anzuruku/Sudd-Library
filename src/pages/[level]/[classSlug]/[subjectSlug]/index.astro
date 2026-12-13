@@ -34,8 +34,16 @@ const byType: Record<ResourceType, typeof matching> = {
   'past-papers': matching.filter((r) => r.data.type === 'past-papers'),
   'holiday-packages': matching.filter((r) => r.data.type === 'holiday-packages'),
 };
+
+// Pages with no files are kept out of search results until something is uploaded.
+const available = RESOURCE_TYPE_ORDER.filter((type) => byType[type].length > 0)
+  .map((type) => RESOURCE_TYPE_LABELS[type].toLowerCase());
+const availableText = new Intl.ListFormat('en-GB').format(available);
+const description = available.length
+  ? `Free ${cls.name} ${subject.name} ${availableText} for South Sudan schools.`
+  : `${cls.name} ${subject.name} for South Sudan schools. No files have been uploaded yet.`;
 ---
-<BaseLayout title={`${subject.name} — ${cls.name}`}>
+<BaseLayout title={`${cls.name} ${subject.name}, South Sudan`} description={description} noindex={matching.length === 0}>
   <Breadcrumb
     items={[
       { label: 'Home', href: '/' },

@@ -8,8 +8,9 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
-const { title, description = SITE.description } = Astro.props as Props;
+const { title, description = SITE.description, noindex = false } = Astro.props as Props;
 const pageTitle = title === SITE.name ? SITE.name : `${title} | ${SITE.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = new URL('/og-banner.png', Astro.site).toString();
@@ -28,6 +29,7 @@ const isHome = Astro.url.pathname === '/';
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0F4788" />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sudd Library" />
     <meta property="og:url" content={canonicalUrl} />
