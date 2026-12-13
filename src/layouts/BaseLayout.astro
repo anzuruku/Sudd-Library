@@ -9,8 +9,10 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  // Hides the floating WhatsApp button on phones, where it would cover file buttons.
+  quietFloat?: boolean;
 }
-const { title, description = SITE.description, noindex = false } = Astro.props as Props;
+const { title, description = SITE.description, noindex = false, quietFloat = false } = Astro.props as Props;
 const pageTitle = title === SITE.name ? SITE.name : `${title} | ${SITE.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = new URL('/og-banner.png', Astro.site).toString();
@@ -52,7 +54,9 @@ const isHome = Astro.url.pathname === '/';
       <slot />
     </main>
     <Footer />
-    <WhatsAppFloat />
+    <div class:list={[{ 'quiet-float': quietFloat }]}>
+      <WhatsAppFloat />
+    </div>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -76,5 +80,10 @@ const isHome = Astro.url.pathname === '/';
   }
   footer {
     margin-top: auto;
+  }
+  @media (max-width: 899px) {
+    .quiet-float .wa-float {
+      display: none;
+    }
   }
 </style>

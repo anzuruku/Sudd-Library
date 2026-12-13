@@ -9,6 +9,7 @@ interface Props {
   markingSchemeSize?: string;
 }
 const { title, examBoard, year, fileUrl, fileSize, markingSchemeUrl, markingSchemeSize } = Astro.props as Props;
+const size = fileSize && /[kmg]b/i.test(fileSize) ? fileSize : undefined;
 const meta = [examBoard, year].filter(Boolean).join(' · ');
 ---
 <div class="ticket">
@@ -24,7 +25,7 @@ const meta = [examBoard, year].filter(Boolean).join(' · ');
     <div class="ticket-title">{title}</div>
     {meta && <div class="ticket-meta">{meta}</div>}
     <div class="ticket-footer">
-      <span class="ticket-size">PDF{fileSize ? ` · ${fileSize}` : ''}</span>
+      <span class="ticket-size">PDF{size ? ` · ${size}` : ''}</span>
       <div class="dl-group">
         {markingSchemeUrl && (
           <a class="dl-btn dl-btn--ghost" href={markingSchemeUrl} target="_blank" rel="noopener">
