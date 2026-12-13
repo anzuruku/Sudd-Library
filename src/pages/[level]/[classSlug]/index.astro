@@ -23,7 +23,10 @@ function countFor(subjectSlug: string) {
   ).length;
 }
 ---
-<BaseLayout title={`${cls.name} — ${level.name}`}>
+<BaseLayout
+  title={`${cls.name} subjects, South Sudan`}
+  description={`Free ${cls.name} learning resources for South Sudan schools: ${cls.subjects.map((s) => s.name).join(', ')}.`}
+>
   <Breadcrumb
     items={[
       { label: 'Home', href: '/' },
