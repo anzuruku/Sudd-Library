@@ -6,6 +6,7 @@ import EmptyState from '../../../../components/EmptyState.astro';
 import { CURRICULUM, RESOURCE_TYPE_LABELS, RESOURCE_TYPE_ORDER } from '../../../../data/curriculum';
 import type { ResourceType } from '../../../../data/curriculum';
 import { getCollection } from 'astro:content';
+import { displayTitle } from '../../../../data/titles';
 
 export function getStaticPaths() {
   return CURRICULUM.flatMap((level) =>
@@ -35,6 +36,9 @@ const byType: Record<ResourceType, typeof matching> = {
   'holiday-packages': matching.filter((r) => r.data.type === 'holiday-packages'),
 };
 
+// Open on the first tab that has files.
+const activeType = RESOURCE_TYPE_ORDER.find((type) => byType[type].length > 0) ?? RESOURCE_TYPE_ORDER[0];
+
 // Pages with no files are kept out of search results until something is uploaded.
 const available = RESOURCE_TYPE_ORDER.filter((type) => byType[type].length > 0)
   .map((type) => RESOURCE_TYPE_LABELS[type].toLowerCase());
@@ -43,7 +47,7 @@ const description = available.length
   ? `Free ${cls.name} ${subject.name} ${availableText} for South Sudan schools.`
   : `${cls.name} ${subject.name} for South Sudan schools. No files have been uploaded yet.`;
 ---
-<BaseLayout title={`${cls.name} ${subject.name}, South Sudan`} description={description} noindex={matching.length === 0}>
+<BaseLayout title={`${cls.name} ${subject.name}, South Sudan`} description={description} noindex={matching.length === 0} quietFloat={matching.length > 0}>
   <Breadcrumb
     items={[
       { label: 'Home', href: '/' },
@@ -57,20 +61,20 @@ const description = available.length
     <p class="page-sub">{cls.name} · {matching.length} file{matching.length === 1 ? '' : 's'}</p>
 
     <div class="tabs" role="tablist">
-      {RESOURCE_TYPE_ORDER.map((type, i) => (
-        <button class="tab" data-tab={type} aria-selected={i === 0 ? 'true' : 'false'} role="tab">
+      {RESOURCE_TYPE_ORDER.map((type) => (
+        <button class="tab" data-tab={type} aria-selected={type === activeType ? 'true' : 'false'} role="tab">
           {RESOURCE_TYPE_LABELS[type]}
         </button>
       ))}
     </div>
 
-    {RESOURCE_TYPE_ORDER.map((type, i) => (
-      <div class="tab-panel" data-panel={type} style={i === 0 ? '' : 'display:none;'}>
+    {RESOURCE_TYPE_ORDER.map((type) => (
+      <div class="tab-panel" data-panel={type} style={type === activeType ? '' : 'display:none;'}>
         {byType[type].length > 0 ? (
           <div class="ticket-list">
             {byType[type].map((r) => (
               <ResourceTicket
-                title={r.data.title}
+                title={displayTitle(r.data, subject.name)}
                 examBoard={r.data.examBoard}
                 year={r.data.year}
                 fileUrl={r.data.fileUrl}

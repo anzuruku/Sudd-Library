@@ -74,7 +74,7 @@ export const CURRICULUM: Level[] = [
   {
     slug: 'primary',
     name: 'Primary',
-    description: 'P1 to P8 — notes, schemes of work, and CPE past papers.',
+    description: 'P1 to P8: textbooks, with notes and schemes of work being added.',
     classes: [
       primaryClass(1),
       primaryClass(2),
@@ -89,7 +89,7 @@ export const CURRICULUM: Level[] = [
   {
     slug: 'secondary',
     name: 'Secondary',
-    description: 'S1 to S4 — notes, schemes of work, and CSE past papers.',
+    description: 'S1 to S4: textbooks, with notes, schemes of work and past papers being added.',
     classes: [
       secondaryClass(1),
       secondaryClass(2),
@@ -100,7 +100,7 @@ export const CURRICULUM: Level[] = [
   {
     slug: 'aes',
     name: 'AES',
-    description: 'Alternative Education System — accelerated learning and adult literacy.',
+    description: 'Coming soon: accelerated learning and adult literacy.',
     classes: [
       {
         slug: 'alp',

@@ -18,6 +18,7 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/sea
         <polygon points="50.0,8.0 53.64,18.98 65.22,19.06 55.9,25.92 59.4,36.94 50.0,30.2 40.6,36.94 44.1,25.92 34.78,19.06 46.36,18.98" fill="#F2C411" />
       </svg>
 <span class="wordmark">{SITE.name}</span>
+      <span class="beta">Beta</span>
     </a>
     {!isHome && (
       <form class="search-form" action="/search/" method="get">
@@ -50,6 +51,16 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/sea
     align-items: center;
     gap: 9px;
     flex-shrink: 0;
+  }
+  .beta {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-60);
   }
   .wordmark {
     font-family: var(--font-display);
